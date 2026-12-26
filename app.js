@@ -16,10 +16,10 @@ const ALL_PACK = { id: "full", name: "Orion: Full Edition", price: "$9.99", blur
 
 // Same ids, names and prices as Scripts/Sim/Bundles.cs and supabase/functions/create-checkout.
 const GEAR = [
-	{ id: "gear_party", name: "Party Gear", price: "$0.99", items: [["party_hat", "Party hat"], ["crown", "Crown"], ["cat_ears", "Cat ears"], ["shades", "Shades"], ["cape", "Cape"], ["balloon", "Balloon"]] },
-	{ id: "gear_space", name: "Space Gear", price: "$0.99", items: [["antennae", "Alien antennae"], ["halo", "Halo"], ["star_glasses", "Star glasses"], ["wings", "Solar wings"], ["planet", "Tiny planet"], ["robot", "Robot buddy"]] },
+	{ id: "gear_party", name: "Party Gear", price: "$0.99", items: [["party_hat", "Party hat", "Jump 40% higher"], ["crown", "Crown", "Gadgets use half the suit power"], ["cat_ears", "Cat ears", "Run 30% faster"], ["shades", "Shades", "Charges suit power in sunlight"], ["cape", "Cape", "Glide down slowly where there is air"], ["balloon", "Balloon", "Makes you almost half as heavy where there is air"]] },
+	{ id: "gear_space", name: "Space Gear", price: "$0.99", items: [["antennae", "Alien antennae", "Points to the nearest place to explore"], ["halo", "Halo", "Saves 25% gas for when you run out, once per spacewalk"], ["star_glasses", "Star glasses", "Shows how far the nearest craft is and how fast it moves"], ["wings", "Solar wings", "Fold out in sunlight to refill gas and power"], ["planet", "Tiny planet", "Pulls you gently back to a craft in space"], ["robot", "Robot buddy", "A helper that brings gas, tows, scans, scouts and collects shards"]] },
 ];
-const FREE_GEAR = [["headlamp", "Headlamp"], ["flower", "Flower"], ["glasses", "Glasses"], ["flag", "ORION flag"]];
+const FREE_GEAR = [["headlamp", "Headlamp", "Lights up the dark on spacewalks and in caves"], ["flower", "Flower", "Makes a little jetpack gas in sunlight"], ["glasses", "Glasses", "Shows your height, speed and gravity"], ["flag", "ORION flag", "Shows the way back to the last flag you planted"]];
 const STUDIO = { id: "studio", name: "ORION Studio", price: "$4.99" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
