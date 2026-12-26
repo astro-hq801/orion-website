@@ -9,6 +9,7 @@ const BUNDLES = [
 	{ id: "puscka2", name: "Puscka II", price: "$0.99", blurb: "A winged spaceplane on top of its own tank, engine, fins and decoupler. 6 parts.", earn: true },
 	{ id: "phoenix", name: "Phoenix", price: "$1.99", blurb: "Orbital tug: magnet boom, fuel module, RCS drive, solar array, grapple claw and more. 8 parts." },
 	{ id: "shuttle", name: "Shuttle", price: "$1.99", blurb: "Orbiter with cockpit, cargo bay and wings, fuselage tank and long solid boosters. 10 parts." },
+	{ id: "neuron", name: "Neuron", price: "$2.99", blurb: "A dark blue and orange Moon rocket on a wide flared base: pointed capsule, 2-seat lander, steering fins and folding legs. 11 parts." },
 	{ id: "explorer", name: "Explorer", price: "$2.99", blurb: "Deep-space exploration: habitat, science lab, nuclear drive, lander, ascent stage, relay probe. 12 parts." },
 ];
 const ALL_PACK = { id: "full", name: "Orion: Full Edition", price: "$9.99", blurb: "Every bundle plus 8 exclusive Orionian Prime parts and the Orionian Prime starter rocket." };

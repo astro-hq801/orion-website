@@ -3,5 +3,7 @@ window.ORION = {
 	supabaseUrl: "https://qpghabupemyilubddlia.supabase.co",
 	supabaseKey: "sb_publishable_-AiCbc0fjfVwhxVydpFj-w_8k0znrAh",
 	emailDomain: "players.replyfastapp.com",
+	windowsUrl: "", // the Windows game download; empty shows "Coming soon"
+	androidUrl: "", // the Google Play page; empty shows "Coming soon"
 	shopOpen: false, // true once real payments are switched on; until then nothing can be bought here
 };
