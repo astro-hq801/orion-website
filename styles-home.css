@@ -35,3 +35,5 @@
 .item img { width: 100%; height: 60px; object-fit: contain; display: block; margin-bottom: 8px; }
 progress { width: 100%; margin-top: 14px; accent-color: var(--purple); }
 @media (max-width: 640px) { .pack, .app.studio { grid-template-columns: 1fr; } }
+.suitline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.suitline img { width: 75px; height: 105px; margin: -8px 0 4px; }

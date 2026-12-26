@@ -3,16 +3,16 @@ const cfg = window.ORION;
 const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
 
 const BUNDLES = [
-	{ id: "onyx", name: "Onyx", price: "$1.99", blurb: "Crew and cargo capsules, a 9-engine booster, upper stage and solar trunk. 9 parts." },
-	{ id: "onyx2", name: "Onyx II", price: "$1.99", blurb: "Reusable booster with folding legs, a 4-seat capsule, cargo, lander and crew trunks. 10 parts.", earn: true },
-	{ id: "puscka", name: "Puscka", price: "$0.99", blurb: "A 2-seat cockpit, nose cone, tank, engine, fins and decoupler. 6 parts." },
-	{ id: "puscka2", name: "Puscka II", price: "$0.99", blurb: "A winged spaceplane on top of its own tank, engine, fins and decoupler. 6 parts.", earn: true },
-	{ id: "phoenix", name: "Phoenix", price: "$1.99", blurb: "Orbital tug: magnet boom, fuel module, RCS drive, solar array, grapple claw and more. 8 parts." },
-	{ id: "shuttle", name: "Shuttle", price: "$1.99", blurb: "Orbiter with cockpit, cargo bay and wings, fuselage tank and long solid boosters. 10 parts." },
-	{ id: "neuron", name: "Neuron", price: "$2.99", blurb: "A dark blue and orange Moon rocket on a wide flared base: pointed capsule, 2-seat lander, steering fins and folding legs. 11 parts." },
-	{ id: "explorer", name: "Explorer", price: "$2.99", blurb: "Deep-space exploration: habitat, science lab, nuclear drive, lander, ascent stage, relay probe. 12 parts." },
+	{ id: "onyx", name: "Onyx", price: "$1.99", blurb: "Crew and cargo capsules, a 9-engine booster, upper stage and solar trunk. 9 parts and a matching suit." },
+	{ id: "onyx2", name: "Onyx II", price: "$1.99", blurb: "Reusable booster with folding legs, a 4-seat capsule, cargo, lander and crew trunks. 10 parts and a matching suit.", earn: true },
+	{ id: "puscka", name: "Puscka", price: "$0.99", blurb: "A 2-seat cockpit, nose cone, tank, engine, fins and decoupler. 6 parts and a matching suit." },
+	{ id: "puscka2", name: "Puscka II", price: "$0.99", blurb: "A winged spaceplane on top of its own tank, engine, fins and decoupler. 6 parts and a matching suit.", earn: true },
+	{ id: "phoenix", name: "Phoenix", price: "$1.99", blurb: "Orbital tug: magnet boom, fuel module, RCS drive, solar array, grapple claw and more. 8 parts and a matching suit." },
+	{ id: "shuttle", name: "Shuttle", price: "$1.99", blurb: "Orbiter with cockpit, cargo bay and wings, fuselage tank and long solid boosters. 10 parts and a matching suit." },
+	{ id: "neuron", name: "Neuron", price: "$2.99", blurb: "A dark blue and orange Moon rocket on a wide flared base: pointed capsule, 2-seat lander, steering fins and folding legs. 11 parts and a matching suit." },
+	{ id: "explorer", name: "Explorer", price: "$2.99", blurb: "Deep-space exploration: habitat, science lab, nuclear drive, lander, ascent stage, relay probe. 12 parts and a matching suit." },
 ];
-const ALL_PACK = { id: "full", name: "Orion: Full Edition", price: "$9.99", blurb: "Every bundle and accessory pack, plus 8 exclusive Orionian Prime parts and the Orionian Prime starter rocket." };
+const ALL_PACK = { id: "full", name: "Orion: Full Edition", price: "$9.99", blurb: "Every bundle and accessory pack, plus 8 exclusive Orionian Prime parts, the Orionian Prime starter rocket and its suit." };
 
 // Same ids, names and prices as Scripts/Sim/Bundles.cs and supabase/functions/create-checkout.
 const GEAR = [

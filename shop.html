@@ -34,7 +34,7 @@
 	const own = await ownership();
 	$("#bundles").innerHTML = [ALL_PACK, ...BUNDLES].map((b) => `<div class="card bundle ${b.id === "full" ? "feature-all" : ""}">
 		<img class="pic" src="assets/bundles/${b.id}.jpg" width="480" height="480" alt="A rocket built with ${esc(b.name)}" loading="lazy">
-		<h3>${esc(b.name)}</h3>
+		<div class="suitline"><h3>${esc(b.name)}</h3><img src="assets/suits/${b.id === "full" ? "full_edition" : b.id}.png" width="150" height="210" alt="An astronaut in the matching ${esc(b.name)} suit" loading="lazy"></div>
 		<p>${esc(b.blurb)}</p>
 		${b.earn ? '<p><span class="badge free">Also free in the Luma maze</span></p>' : ""}
 		<div class="buyline"><span class="price">${b.price}</span>${buyButton(b, user, own, "shop.html")}</div></div>`).join("");
