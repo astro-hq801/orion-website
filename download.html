@@ -3,42 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORION Download</title>
-<link rel="icon" href="assets/orion_icon.svg">
+<title>Download ORION</title>
+<meta name="description" content="Download ORION for Windows, get it on Android, and get ORION Studio.">
+<link rel="icon" href="assets/icon_orion.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles-home.css">
 </head>
 <body>
 <section class="page-head"><div class="wrap">
 	<h1>Download</h1>
-	<p>Get ORION for your PC right here. On Android, get it from Google Play.</p>
-	<h2 style="margin-top:40px">Game</h2>
-	<div class="grid">
-		<div class="card"><h3>PC (Windows)</h3><p>Download it from this page, then open it to play.</p><a class="btn primary" data-get="windowsUrl">Download for PC</a></div>
-		<div class="card"><h3>Android</h3><p>Installs and updates through Google Play.</p><a class="btn primary" data-get="androidUrl">Get it on Google Play</a></div>
+	<p>ORION is free. Get it for your PC here, or for Android on Google Play.</p>
+	<div class="apps">
+		<div class="card app">
+			<img class="app-icon" src="assets/icon_orion.png" width="88" height="88" alt="ORION app icon">
+			<h2>ORION for PC</h2>
+			<p>Windows 10 or 11, 64-bit. Early version.</p>
+			<a class="btn primary" data-get="windowsUrl">Download for Windows</a>
+			<ol class="steps"><li>Open the downloaded zip and choose Extract all.</li><li>Open ORION.exe in the new folder.</li></ol>
+			<p class="fine">ORION isn't signed yet, so Windows may show a warning. Only run a copy you got from this page.</p>
+		</div>
+		<div class="card app">
+			<img class="app-icon" src="assets/icon_orion.png" width="88" height="88" alt="ORION app icon">
+			<h2>ORION for Android</h2>
+			<p>The same game with touch controls. Installs and updates through Google Play.</p>
+			<a class="btn primary" data-get="androidUrl">Get it on Google Play</a>
+		</div>
 	</div>
-	<h2 id="studio" style="margin-top:40px">ORION Studio</h2>
-	<div class="grid">
-		<div class="card"><h3>Studio for Windows</h3><p>Coming soon.</p></div>
+	<div class="card app studio" id="studio">
+		<img class="app-icon" src="assets/icon_studio.png" width="88" height="88" alt="ORION Studio app icon">
+		<div>
+			<h2>ORION Studio</h2>
+			<p>Make your own parts, planets and mods for ORION on Windows.</p>
+			<ul class="ticks"><li>Draw parts by hand, with code, or by describing them</li><li>Design planets and star systems with a live preview</li><li>Export mods and share them on the Mods hub</li></ul>
+			<div class="buyline"><span class="price" id="studio-price"></span><span id="studio-action"></span></div>
+			<div id="msg" class="msg"></div>
+			<progress id="studio-progress" max="1" value="0" hidden></progress>
+		</div>
 	</div>
-	<h2 id="server" style="margin-top:40px">Server</h2>
-	<div class="grid">
-		<div class="card"><h3>Windows server</h3><p>Coming soon.</p></div>
-		<div class="card"><h3>Linux server</h3><p>Coming soon.</p></div>
-	</div>
+	<h2 id="server" class="gap">Server</h2>
+	<p>Windows and Linux server downloads are coming soon. <a href="server.html">Read the server guide</a></p>
 </div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script>
-renderChrome("download");
-document.querySelectorAll("[data-get]").forEach((a) => {
-	const url = cfg[a.dataset.get];
-	if (url) { a.href = url; return; }
-	a.classList.remove("primary");
-	a.setAttribute("aria-disabled", "true");
-	a.textContent = "Coming soon";
-});
+(async () => {
+	const user = await renderChrome("download");
+	document.querySelectorAll("[data-get]").forEach((a) => {
+		const url = cfg[a.dataset.get];
+		if (url) { a.href = url; return; }
+		a.classList.remove("primary");
+		a.setAttribute("aria-disabled", "true");
+		a.textContent = "Coming soon";
+	});
+	const own = await ownership();
+	const msg = $("#msg");
+	const action = $("#studio-action");
+	$("#studio-price").textContent = STUDIO.price;
+	if (!owns(STUDIO.id, own)) {
+		action.innerHTML = buyButton(STUDIO, user, own, "download.html");
+		wireBuy(msg);
+		return;
+	}
+	$("#studio-price").textContent = own.creator ? "Creator" : "Yours";
+	action.innerHTML = '<button class="btn primary">Download Studio</button>';
+	const button = action.firstChild, bar = $("#studio-progress");
+	button.addEventListener("click", async () => {
+		button.disabled = true; bar.hidden = false; bar.value = 0; button.textContent = "Downloading…"; msg.className = "msg";
+		try {
+			await downloadStudio((done) => { bar.value = done; });
+			showMsg(msg, "ok", "Studio is in your downloads. Extract the zip, then open ORION Studio.exe.");
+		} catch (e) { showMsg(msg, "err", e.message); }
+		bar.hidden = true; button.disabled = false; button.textContent = "Download Studio";
+	});
+})();
 </script>
 </body>
 </html>

@@ -4,22 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORION Accessories</title>
-<link rel="icon" href="assets/orion_icon.svg">
+<meta name="description" content="Hats, capes, glasses and companions for your Orionian.">
+<link rel="icon" href="assets/icon_orion.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles-home.css">
 </head>
 <body>
 <section class="page-head"><div class="wrap">
 	<h1>Accessories</h1>
-	<p>Cosmetics for your astronaut and rockets, plus ORION merch.</p>
-	<h2 style="margin-top:32px">Cosmetics</h2>
-	<div class="notice">Cosmetics are coming soon. They'll be sold in the shop, like bundles.</div>
-	<h2 style="margin-top:32px">Merch</h2>
-	<div class="notice">Merch is coming soon. Shirts and stickers will be sold here.</div>
+	<p>Dress up your Orionian. You wear accessories in the game: open your astronaut, then Extras.</p>
+	<div class="cast"><img src="assets/cast.jpg" width="1280" height="560" alt="Five Orionians in different suits, helmets and accessories"></div>
+	<div id="msg" class="msg"></div>
+	<h2 class="gap">Packs</h2>
+	<div id="packs" class="packs"></div>
+	<h2 class="gap">Free for everyone</h2>
+	<div id="free" class="items"></div>
+	<p class="fine">Accessories only change how you look. The Full Edition includes both packs.</p>
 </div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script>renderChrome("accessories");</script>
+<script>
+(async () => {
+	const user = await renderChrome("accessories");
+	const own = await ownership();
+	const msg = $("#msg");
+	if (!cfg.shopOpen) showMsg(msg, "info", "The shop opens soon. The free accessories are already in the game.");
+	const item = ([id, name]) => `<figure class="item"><img src="assets/accessories/${id}.svg" alt="" loading="lazy"><figcaption>${esc(name)}</figcaption></figure>`;
+	$("#packs").innerHTML = GEAR.map((g) => `<div class="card pack">
+		<img class="worn" src="assets/bundles/${g.id}.jpg" width="560" height="560" alt="An Orionian wearing ${esc(g.name)}">
+		<div><h3>${esc(g.name)}</h3><div class="items">${g.items.map(item).join("")}</div>
+		<div class="buyline"><span class="price">${g.price}</span>${buyButton(g, user, own, "accessories.html")}</div></div></div>`).join("");
+	$("#free").innerHTML = FREE_GEAR.map(item).join("");
+	wireBuy(msg);
+})();
+</script>
 </body>
 </html>

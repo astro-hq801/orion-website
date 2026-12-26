@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORION Shop</title>
-<link rel="icon" href="assets/orion_icon.svg">
+<link rel="icon" href="assets/icon_orion.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-home.css">
 </head>
 <body>
 <section><div class="wrap">
@@ -13,6 +14,7 @@
 	<p>Bundles belong to your ORION account. Buy here, then sign in to the game with the same username and they show as owned.</p>
 	<div id="msg" class="msg"></div>
 	<div id="bundles" class="grid" style="margin-top:24px"></div>
+	<p class="fine">Looking for hats and capes? <a href="accessories.html">See accessories</a>. Want to make mods? <a href="download.html#studio">Get ORION Studio</a>.</p>
 </div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -23,33 +25,20 @@
 	const user = await renderChrome("shop");
 	const msg = $("#msg");
 	if (new URLSearchParams(location.search).get("orion") === "paid")
-		showMsg(msg, "ok", "Thanks! Your payment went through. The bundle shows as owned within a few seconds.");
+		showMsg(msg, "ok", "Thanks! Your payment went through. It shows as owned within a few seconds.");
 	else if (!cfg.shopOpen)
 		showMsg(msg, "info", "The shop opens soon. Here is what will be in it.");
 	else if (!user)
 		showMsg(msg, "info", "Sign in to buy bundles.");
 
-	const { owned, creator } = await ownership();
-	const all = creator || owned.has("full") || owned.has("all");
-	const cards = [...BUNDLES, ALL_PACK].map((b) => {
-		const has = all || owned.has(b.id);
-		const action = has
-			? `<span class="btn" aria-disabled="true">${creator ? "Creator" : "Owned"}</span>`
-			: !cfg.shopOpen ? `<span class="btn" aria-disabled="true">Coming soon</span>`
-			: user ? `<button class="btn primary" data-buy="${b.id}">Buy ${b.price}</button>`
-			: `<a class="btn primary" href="account.html?next=shop.html">Sign in to buy</a>`;
-		return `<div class="card bundle ${b.id === "full" ? "feature-all" : ""}">
-			<h3>${esc(b.name)} ${has ? '<span class="badge owned">Owned</span>' : ""}</h3>
-			<p>${esc(b.blurb)}</p>
-			${b.earn ? '<p><span class="badge free">Also free in the Luma maze</span></p>' : ""}
-			<div class="price">${b.price}</div>${action}</div>`;
-	});
-	$("#bundles").innerHTML = cards.join("");
-	document.querySelectorAll("[data-buy]").forEach((btn) => btn.addEventListener("click", async () => {
-		btn.disabled = true; btn.textContent = "Opening checkout…";
-		try { await buy(btn.dataset.buy); }
-		catch (e) { showMsg(msg, "err", e.message); btn.disabled = false; btn.textContent = "Try again"; }
-	}));
+	const own = await ownership();
+	$("#bundles").innerHTML = [ALL_PACK, ...BUNDLES].map((b) => `<div class="card bundle ${b.id === "full" ? "feature-all" : ""}">
+		<img class="pic" src="assets/bundles/${b.id}.jpg" width="480" height="480" alt="A rocket built with ${esc(b.name)}" loading="lazy">
+		<h3>${esc(b.name)}</h3>
+		<p>${esc(b.blurb)}</p>
+		${b.earn ? '<p><span class="badge free">Also free in the Luma maze</span></p>' : ""}
+		<div class="buyline"><span class="price">${b.price}</span>${buyButton(b, user, own, "shop.html")}</div></div>`).join("");
+	wireBuy(msg);
 })();
 </script>
 </body>

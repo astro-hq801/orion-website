@@ -5,3 +5,32 @@
 .shot-ph { color: var(--text-2); font-size: .95rem; padding: 16px; text-align: center; background: repeating-linear-gradient(45deg, var(--panel) 0 12px, var(--raised) 12px 24px); width: 100%; height: 100%; display: grid; place-items: center; }
 .page-head { padding-top: 48px; }
 .notice { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 16px 20px; color: var(--text-2); }
+
+/* Shop, accessories and downloads */
+.gap { margin-top: 48px; }
+.fine { font-size: .9rem; margin-top: 16px; }
+.card .icon svg { width: 26px; height: 26px; }
+.app-icon { border-radius: 20px; display: block; margin-bottom: 16px; }
+.cast { margin: 24px 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #12141F; }
+.cast img { width: 100%; height: auto; display: block; }
+.apps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); margin: 32px 0 16px; }
+.app { padding: 28px; }
+.app h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.app .btn { margin-top: 6px; }
+.app.studio { display: grid; grid-template-columns: auto 1fr; gap: 24px; border-color: #2f6fb5; scroll-margin-top: 80px; }
+.steps { color: var(--text-2); padding-left: 20px; margin: 18px 0 0; }
+.buyline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 16px; }
+.app.studio .buyline { justify-content: flex-start; }
+.buyline .btn, .card.bundle .buyline .btn { margin: 0; }
+.buyline .price, .card.bundle .buyline .price { font-family: Oxanium, sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0; }
+[aria-disabled="true"].btn { color: var(--text-2); cursor: default; }
+[aria-disabled="true"].btn:hover { background: var(--raised); }
+.card.bundle .pic { width: 100%; height: 200px; object-fit: contain; background: #05060c; border-radius: 12px; margin-bottom: 16px; }
+.packs { display: grid; gap: 16px; }
+.pack { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 24px; align-items: center; }
+.pack .worn { width: 100%; height: auto; border-radius: 12px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 12px; }
+.item { margin: 0; padding: 14px 8px 10px; text-align: center; background: var(--raised); border-radius: 12px; font-size: .88rem; color: var(--text-2); }
+.item img { width: 100%; height: 60px; object-fit: contain; display: block; margin-bottom: 8px; }
+progress { width: 100%; margin-top: 14px; accent-color: var(--purple); }
+@media (max-width: 640px) { .pack, .app.studio { grid-template-columns: 1fr; } }
