@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORION Server</title>
+<link rel="icon" href="assets/orion_icon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-home.css">
+</head>
+<body>
+<section class="page-head"><div class="wrap">
+	<h1>Run an ORION server</h1>
+	<p>A headless server runs without a window, so friends can join any time. The web admin panel manages players and the universe from a browser.</p>
+	<div class="notice" style="margin-top:20px">The server build and admin panel are in progress. The setup guide will appear here.</div>
+	<div class="row" style="margin-top:24px"><a class="btn" href="download.html#server">Server downloads</a></div>
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>renderChrome("server");</script>
+</body>
+</html>

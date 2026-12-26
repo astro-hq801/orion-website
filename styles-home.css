@@ -1,0 +1,7 @@
+/* Extra styles for the redesigned pages. Loaded after styles.css. */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; margin-top: 20px; }
+.shot-frame { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); overflow: hidden; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.shot-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot-ph { color: var(--text-2); font-size: .95rem; padding: 16px; text-align: center; background: repeating-linear-gradient(45deg, var(--panel) 0 12px, var(--raised) 12px 24px); width: 100%; height: 100%; display: grid; place-items: center; }
+.page-head { padding-top: 48px; }
+.notice { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 16px 20px; color: var(--text-2); }
