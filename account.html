@@ -25,6 +25,15 @@
 		<p>Bundles you own:</p>
 		<div id="owned" style="margin-bottom:18px"></div>
 		<div class="row"><a class="btn primary" href="shop.html">Shop</a><a class="btn" href="mods.html#publish">Publish a mod</a><button class="btn" id="out">Sign out</button></div>
+		<details id="delete" style="margin-top:28px">
+			<summary>Delete my account</summary>
+			<p>This deletes your ORION account for good: friends, messages, achievements, published mods and any bundles you bought. It can't be undone. Rockets saved on your devices stay.</p>
+			<form id="delForm">
+				<label for="delName">Type your username to confirm</label><input id="delName" autocomplete="off" required>
+				<button class="btn" style="width:100%;margin-top:18px" id="delGo" disabled>Delete my account for good</button>
+			</form>
+			<div id="delMsg" class="msg"></div>
+		</details>
 	</div>
 </div></section>
 
@@ -63,6 +72,20 @@
 	$("#hello").innerHTML = `Hi, ${esc(usernameOf(user))} ${creator ? '<span class="badge creator">Creator ©</span>' : ""}`;
 	const names = creator || owned.has("full") || owned.has("all") ? ["Every bundle"] : BUNDLES.filter((b) => owned.has(b.id)).map((b) => b.name);
 	$("#owned").innerHTML = names.length ? names.map((n) => `<span class="badge owned" style="margin:0 6px 6px 0">${esc(n)}</span>`).join("") : '<span style="color:var(--text-2)">None yet.</span>';
+	const isMe = () => $("#delName").value.trim().toLowerCase() === usernameOf(user).toLowerCase();
+	$("#delName").oninput = () => { $("#delGo").disabled = !isMe(); };
+	$("#delForm").onsubmit = async (e) => {
+		e.preventDefault();
+		if (!isMe()) return;
+		$("#delGo").disabled = true;
+		// Published mod files first: only their owner can remove them.
+		const files = (await sb.storage.from("mods").list(user.id, { limit: 1000 })).data ?? [];
+		if (files.length) await sb.storage.from("mods").remove(files.map((x) => `${user.id}/${x.name}`));
+		const { error } = await sb.rpc("delete_my_account");
+		if (error) { showMsg($("#delMsg"), "err", "Your account was not deleted. Try again later."); $("#delGo").disabled = false; return; }
+		await sb.auth.signOut({ scope: "local" });
+		$("#signedIn").innerHTML = "<h2>Your account is deleted</h2><p>Thanks for playing ORION.</p>";
+	};
 	$("#out").onclick = async () => { await sb.auth.signOut(); location.href = "index.html"; };
 })();
 </script>
