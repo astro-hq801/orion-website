@@ -11,13 +11,38 @@
 <body>
 <section class="page-head"><div class="wrap">
 	<h1>Run an ORION server</h1>
-	<p>A headless server runs without a window, so friends can join any time. The web admin panel manages players and the universe from a browser.</p>
-	<div class="notice" style="margin-top:20px">The server build and admin panel are in progress. The setup guide will appear here.</div>
+	<p>A server keeps your room open without the game running, so friends can join any time. You manage it from a page in your browser.</p>
 	<div class="row" style="margin-top:24px"><a class="btn" href="download.html#server">Server downloads</a></div>
+</div></section>
+<section><div class="wrap">
+	<h2>Start it</h2>
+	<ol class="steps">
+		<li>Download the server and extract the zip into its own folder.</li>
+		<li>On Windows, open <b>Start server.bat</b>. If Windows asks about the firewall, allow it.<span id="linux-start" hidden> On Linux, run <code>sh start-server.sh</code>.</span></li>
+		<li>The window shows a room code. It stays the same every time.</li>
+		<li>Friends open ORION, choose Multiplayer, then Join game, and type the code. Everyone needs the newest ORION.</li>
+	</ol>
+	<h2 class="gap">Manage it</h2>
+	<p>On the server computer, open <code>http://localhost:7780</code>. The password is in <code>server-data/server.json</code>.</p>
+	<ul class="ticks">
+		<li>See who is playing, remove or ban players, and write to everyone</li>
+		<li>Remove craft, make backups, and go back to an older universe</li>
+		<li>Choose the fastest time warp, and whether time stops while nobody is there</li>
+	</ul>
+	<h2 class="gap">Good to know</h2>
+	<ul class="ticks">
+		<li>The universe is saved every 30 seconds and when the server stops. Stop it with Ctrl+C or from the admin page.</li>
+		<li>Time speeds up when every pilot asks for it. The slowest pilot sets the speed.</li>
+		<li>Up to 16 players can join.</li>
+		<li>To update, replace the server's files but keep the <code>server-data</code> folder.</li>
+	</ul>
 </div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script>renderChrome("server");</script>
+<script>
+renderChrome("server");
+document.getElementById("linux-start").hidden = !cfg.serverLinuxUrl;
+</script>
 </body>
 </html>

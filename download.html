@@ -43,7 +43,11 @@
 		</div>
 	</div>
 	<h2 id="server" class="gap">Server</h2>
-	<p>Windows and Linux server downloads are coming soon. <a href="server.html">Read the server guide</a></p>
+	<p>Keep a room open for your friends without the game running. <a href="server.html">Read the server guide</a></p>
+	<div class="row">
+		<a class="btn primary" data-get="serverWindowsUrl">Server for Windows</a>
+		<a class="btn primary" data-get="serverLinuxUrl" data-soon="Server for Linux: coming soon">Server for Linux</a>
+	</div>
 </div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -56,7 +60,7 @@
 		if (url) { a.href = url; return; }
 		a.classList.remove("primary");
 		a.setAttribute("aria-disabled", "true");
-		a.textContent = "Coming soon";
+		a.textContent = a.dataset.soon || "Coming soon";
 	});
 	const own = await ownership();
 	const msg = $("#msg");
