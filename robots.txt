@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://astro-hq801.github.io/orion-website/sitemap.xml

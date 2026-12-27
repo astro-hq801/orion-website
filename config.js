@@ -6,6 +6,6 @@ window.ORION = {
 	windowsUrl: "https://github.com/astro-hq801/orion-website/releases/latest/download/ORION-Windows.zip", // the Windows game download; empty shows "Coming soon"
 	androidUrl: "https://github.com/astro-hq801/orion-website/releases/latest/download/ORION.apk", // the Android game download; empty shows "Coming soon"
 	serverWindowsUrl: "https://github.com/astro-hq801/orion-website/releases/latest/download/ORION-Server-Windows.zip",
-	serverLinuxUrl: "", // the Linux server; empty shows "Coming soon"
+	serverLinuxUrl: "https://github.com/astro-hq801/orion-website/releases/latest/download/ORION-Server-Linux.zip",
 	shopOpen: false, // true once real payments are switched on; until then nothing can be bought here
 };
