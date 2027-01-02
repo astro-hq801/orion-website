@@ -1,5 +1,47 @@
 [
   {
+    "version": "0.4.0",
+    "released": "2027-01-02",
+    "title": "The Whistle",
+    "summary": "A story across the worlds, passengers, space weather, a weekly challenge, burn planning, shared rockets and photo mode.",
+    "sections": [
+      {
+        "heading": "Missions",
+        "points": [
+          "The Whistle: a story in 11 missions. Somebody, or something, is whistling out there. Ines on the radio needs your help.",
+          "Weekly challenge: the same task for everybody, a new one every Monday. Beat your own best; the online leaderboard comes soon.",
+          "Both are under Missions in the main menu and the pause menu."
+        ]
+      },
+      {
+        "heading": "Flying",
+        "points": [
+          "Plan a burn on the map: see where it takes you before you fly it, or let the ship fly it for you.",
+          "Space weather: dust storms, meteor showers that drop rare stones, and solar flares with northern lights.",
+          "Photo mode: F2 or the pause menu. Move the camera, pick a look and save the picture."
+        ]
+      },
+      {
+        "heading": "Career",
+        "points": [
+          "Passengers pay to see space, orbit a moon, walk on another world or move into your station. Give them seats and bring them home."
+        ]
+      },
+      {
+        "heading": "Builder",
+        "points": [
+          "Share a rocket with a friend, with your room, or as a code you can paste anywhere."
+        ]
+      },
+      {
+        "heading": "Fixed",
+        "points": [
+          "The \"Discovered!\" card now shows for every landmark, not only the first one in a flight."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.3.0",
     "released": "2027-01-02",
     "title": "Space farming",
