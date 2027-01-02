@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.3.0",
+    "released": "2027-01-02",
+    "title": "Space farming",
+    "summary": "Grow plants in space, and take back mistakes in the builder.",
+    "sections": [
+      {
+        "heading": "Space farming",
+        "points": [
+          "14 plants to grow in space and on other worlds, from space salad to golden star fruit.",
+          "15 new parts under Garden: herb pots, greenhouses, domes, a garden trailer, crates, grow lamps, a bee house and a harvest robot.",
+          "Every plant has a place it likes best: floating, weak gravity or strong gravity. There it gives twice as much.",
+          "Bring water or ice along and plants grow twice as fast.",
+          "Bring the harvest home to fill your collection. In a career you sell it, with new goals and contracts."
+        ]
+      },
+      {
+        "heading": "Builder",
+        "points": [
+          "Undo and redo: use the two arrows at the top, or Ctrl+Z and Ctrl+Y."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.2.0",
     "released": "2027-01-01",
     "title": "Aliens, mining and careers",
